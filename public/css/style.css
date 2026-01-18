@@ -1,0 +1,381 @@
+/* =========================================
+   1. VARIABLES & RESET
+   ========================================= */
+:root {
+    /* Color Palette - Seismic Monitor Theme */
+    --bg-dark: #0f172a;       /* Deep Midnight Blue */
+    --bg-panel: #1e293b;      /* Lighter Slate */
+    --primary: #ff5722;       /* Magma Orange */
+    --primary-glow: rgba(255, 87, 34, 0.4);
+    --danger: #ef4444;        /* Tsunami Red */
+    --warning: #f59e0b;       /* Alert Amber */
+    --success: #10b981;       /* Safe Green */
+    --text-main: #f8fafc;     /* White/Grey */
+    --text-muted: #94a3b8;    /* Muted Blue-Grey */
+    --glass-border: rgba(255, 255, 255, 0.1);
+    
+    /* Effects */
+    --shadow-card: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+    --neon-glow: 0 0 10px var(--primary-glow);
+}
+
+body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+}
+
+/* =========================================
+   2. ANIMATED BACKGROUND (Seismic Waves)
+   ========================================= */
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Grid Pattern overlay */
+    background-image: 
+        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    background-size: 50px 50px;
+    z-index: -2;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, transparent 0%, var(--bg-dark) 70%),
+                repeating-radial-gradient(circle at 50% 50%, rgba(255, 87, 34, 0.05) 0, rgba(255, 87, 34, 0.05) 2px, transparent 4px, transparent 50px);
+    animation: seismicPulse 15s linear infinite;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@keyframes seismicPulse {
+    0% { transform: scale(0.8); opacity: 0.3; }
+    50% { transform: scale(1.1); opacity: 0.6; }
+    100% { transform: scale(0.8); opacity: 0.3; }
+}
+
+/* =========================================
+   3. LAYOUT & SIDEBAR
+   ========================================= */
+#wrapper {
+    display: flex;
+    min-height: 100vh;
+    position: relative;
+}
+
+#sidebar-wrapper {
+    width: 280px;
+    /* Menggunakan !important untuk menimpa class biru yang membandel */
+    background: #1e293b !important; 
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-right: 1px solid var(--glass-border);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.sidebar-heading {
+    padding: 2.5rem 1.5rem;   
+    font-size: 1.8rem;         
+    color: var(--primary);    
+    text-transform: uppercase;
+    letter-spacing: 2px;       
+    line-height: 1.2;          
+    display: flex;
+    flex-direction: column;    
+    align-items: flex-start;
+    gap: 15px;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.sidebar-heading span {
+    color: #fff;
+}
+
+/* Icon Pulse for Logo */
+.sidebar-heading::before {
+    content: '📡'; /* Ganti icon rumah hancur dengan satelit/sinyal untuk kesan monitoring */
+    filter: drop-shadow(0 0 5px var(--primary));
+    animation: signalTransmit 2s infinite;
+}
+
+@keyframes signalTransmit {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.2); opacity: 0.7; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Menu Items */
+.list-group {
+    padding: 1.5rem 1rem;
+}
+
+.list-group-item {
+    background: transparent;
+    border: none;
+    color: var(--text-muted);
+    padding: 1rem 1.2rem;
+    margin-bottom: 0.5rem;
+    border-radius: 8px;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    border-left: 3px solid transparent;
+}
+
+.list-group-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: #fff;
+    padding-left: 1.5rem; /* Slight slide effect */
+}
+
+.list-group-item.active {
+    background: linear-gradient(90deg, rgba(255, 87, 34, 0.15) 0%, transparent 100%);
+    color: var(--primary);
+    border-left-color: var(--primary);
+    box-shadow: none;
+}
+
+/* =========================================
+   4. CONTENT AREA & NAVBAR
+   ========================================= */
+/* Update spesifik untuk sub-judul dashboard */
+#page-content-wrapper .container-fluid p {
+    color: var(--text-main) !important; 
+    opacity: 0.8;                     
+    font-weight: 500;
+}
+
+
+.dashboard-subtitle {
+    color: #ffffff !important;
+    font-size: 0.9rem;
+    margin-top: -5px; 
+}
+
+.navbar {
+    background: rgba(15, 23, 42, 0.9) !important;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1rem 2rem;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+}
+
+.navbar-brand {
+    color: var(--text-main) !important;
+    font-weight: 600;
+}
+
+.container-fluid {
+    padding: 2rem;
+}
+
+/* =========================================
+   5. CARDS (The Dashboard Widgets)
+   ========================================= */
+.card {
+    background: var(--bg-panel);
+    border: 1px solid var(--glass-border);
+    border-radius: 16px;
+    box-shadow: var(--shadow-card);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    overflow: hidden;
+    position: relative;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5), 0 0 15px rgba(255, 87, 34, 0.1);
+    border-color: rgba(255, 87, 34, 0.3);
+}
+
+/* Header Gradient */
+.card-header {
+    background: transparent;
+    border-bottom: 1px solid var(--glass-border);
+    padding: 1.25rem 1.5rem;
+    font-weight: 700;
+    color: var(--text-main);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Special Styling for High Alert Cards */
+.card.card-alert {
+    border: 1px solid var(--danger);
+    animation: borderFlash 2s infinite alternate;
+}
+
+@keyframes borderFlash {
+    from { box-shadow: 0 0 5px rgba(239, 68, 68, 0.2); }
+    to { box-shadow: 0 0 15px rgba(239, 68, 68, 0.6); }
+}
+
+/* =========================================
+   6. TABLES (Data Visualization)
+   ========================================= */
+.table {
+    color: var(--text-muted);
+    margin-bottom: 0;
+}
+
+.table thead th {
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--primary);
+    border-bottom: 2px solid var(--glass-border);
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 700;
+    padding: 1rem;
+}
+
+.table tbody tr {
+    transition: background 0.2s;
+    border-bottom: 1px solid var(--glass-border);
+}
+
+.table tbody tr:hover {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-main);
+}
+
+.table td {
+    padding: 1rem;
+    vertical-align: middle;
+    border: none;
+}
+
+/* Magnitude Numbers */
+.magnitude-val {
+    font-family: 'Courier New', Courier, monospace; /* Monospace for data */
+    font-weight: 900;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   7. BADGES & BUTTONS
+   ========================================= */
+/* Magnitude Badges */
+.badge {
+    padding: 0.5em 1em;
+    border-radius: 6px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.badge-danger { background: rgba(239, 68, 68, 0.2); color: #fca5a5; border: 1px solid rgba(239, 68, 68, 0.5); }
+.badge-warning { background: rgba(245, 158, 11, 0.2); color: #fcd34d; border: 1px solid rgba(245, 158, 11, 0.5); }
+.badge-success { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.5); }
+
+/* Buttons */
+.btn {
+    border-radius: 8px;
+    padding: 0.6rem 1.5rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 0.5px;
+    transition: all 0.3s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    border: none;
+    box-shadow: 0 4px 15px rgba(255, 87, 34, 0.3);
+}
+
+.btn-primary:hover {
+    background: #e64a19;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 87, 34, 0.5);
+}
+
+/* =========================================
+   8. SPECIAL EARTHQUAKE WIDGETS
+   ========================================= */
+/* Stat Card (Kotak Data Kecil) */
+.stat-card {
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 12px;
+    padding: 1.5rem;
+    border: 1px solid var(--glass-border);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.stat-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.stat-info h3 {
+    margin: 0;
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: #fff;
+}
+
+.stat-info p {
+    margin: 0;
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Pulse Indicator for Live Status */
+.live-indicator {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    background-color: var(--danger);
+    border-radius: 50%;
+    margin-right: 8px;
+    box-shadow: 0 0 0 rgba(239, 68, 68, 0.4);
+    animation: livePulse 2s infinite;
+}
+
+@keyframes livePulse {
+    0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+    70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+    100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
+}
+
+/* =========================================
+   9. RESPONSIVE
+   ========================================= */
+@media (max-width: 768px) {
+    #sidebar-wrapper {
+        margin-left: -280px;
+    }
+    #wrapper.toggled #sidebar-wrapper {
+        margin-left: 0;
+    }
+    .container-fluid {
+        padding: 1rem;
+    }
+}
